@@ -4308,7 +4308,7 @@ local function visibility_mode(mode, no_osd)
     mp.set_property_native("user-data/osc/visibility", mode)
 
     if not no_osd and tonumber(mp.get_property("osd-level")) >= 1 then
-        mp.osd_message("OSC 可见性: " .. (mode == "always" and "始终显示") or (mode == "never" and "始终隐藏") or "自动")
+        mp.osd_message("OSC 可见性: " .. ((mode == "always" and "始终显示") or (mode == "never" and "始终隐藏") or "自动"))
     end
 
     -- Reset the input state on a mode change. The input state will be
@@ -4337,7 +4337,7 @@ local function idlescreen_visibility(mode, no_osd)
     mp.set_property_native("user-data/osc/idlescreen", user_opts.idlescreen)
 
     if not no_osd and tonumber(mp.get_property("osd-level")) >= 1 then
-        mp.osd_message("OSC 图标可见性: " .. tostring(mode) == "yes" and "显示" or "隐藏")
+        mp.osd_message("OSC 图标可见性: " .. (tostring(mode) == "yes" and "显示" or "隐藏"))
     end
 
     request_tick()
