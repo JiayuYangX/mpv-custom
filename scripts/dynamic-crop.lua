@@ -314,14 +314,16 @@ local function generate_ratios(list)
 end
 
 local function switch_hwdec(id, hwdec, error)
+    if s.hwdec and hwdec ~= s.hwdec and s.hwdec ~= "no" and not string.match(s.hwdec, "-copy") and
+        filter_state(labels.cropdetect) then mp.commandv("vf", "remove", string.format("@%s", labels.cropdetect)) end
+    s.hwdec = hwdec
     if hwdec ~= "no" and not string.match(hwdec, "-copy") then
         local msg = "切换至软件解码或硬件解码的 -copy 模式"
         mp.msg.info(msg)
         mp.osd_message(string.format("%s: %s", label_prefix, msg), 5)
+        return true
     end
-    if s.hwdec and hwdec ~= s.hwdec and s.hwdec ~= "no" and not string.match(s.hwdec, "-copy") and
-        filter_state(labels.cropdetect) then mp.commandv("vf", "remove", string.format("@%s", labels.cropdetect)) end
-    s.hwdec = hwdec
+    return false
 end
 
 local function process_metadata(collected, timestamp, elapsed_time)
@@ -701,6 +703,9 @@ end
 
 local ENABLE, DISABLE_WITH_CROP, DISABLE = 1, 2, 3
 function on_toggle(auto)
+    if switch_hwdec(nil, mp.get_property("hwdec"), nil) then
+        return
+    end
     if s.f_missing then
         mp.osd_message("Libavfilter 裁剪检测滤镜缺失", 3)
         return
@@ -822,7 +827,7 @@ local function on_start()
     mp.register_event("seek", playback_events)
     mp.register_event("playback-restart", playback_events)
     mp.observe_property("time-pos", "number", time_pos)
-    mp.observe_property("hwdec", "string", switch_hwdec)
+    -- mp.observe_property("hwdec", "string", switch_hwdec)
     mp.observe_property("pause", "bool", pause)
     mp.enable_messages('v')
     mp.register_event("log-message", collect_metadata)

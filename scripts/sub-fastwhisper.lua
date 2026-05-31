@@ -759,12 +759,13 @@ local function fastwhisper()
                     else
                         mp.osd_message("AI 字幕生成成功", 5)
                         msg.info("AI subtitles successfully generated")
-                        if gpt_api_enabled then
-                            append_sub(subtitles_file, true)
-                            translate_srt_file(subtitles_file)
-                        else
-                            append_sub(subtitles_file)
-                        end
+                        -- if gpt_api_enabled then
+                        --     append_sub(subtitles_file, true)
+                        --     translate_srt_file(subtitles_file)
+                        -- else
+                        --     append_sub(subtitles_file)
+                        -- end
+                        append_sub(subtitles_file)
                     end
                 end
             end
