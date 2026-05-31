@@ -28,7 +28,7 @@
 - [thumbfast](https://github.com/po5/thumbfast)：进度条略缩图预览
 - [evafast](https://github.com/po5/evafast)：提供长按快进功能
 - [input-event](https://github.com/natural-harmonia-gropius/input-event)：提供更加丰富的输入行为，如长按、双击等
-- [pause-indicator.lua](https://gist.github.com/torque/9dbc69543118347d2e5f43239a7e609a)：在界面中央显示播放/暂停图标
+- [pause-indicator](https://gist.github.com/torque/9dbc69543118347d2e5f43239a7e609a)：在界面中央显示播放/暂停图标
 - [dynamic-crop](https://github.com/Ashyni/mpv-scripts/)：动态裁剪黑边
 - [mpv-file-browser](https://github.com/CogentRedTester/mpv-file-browser)：提供 OSC 界面文件浏览功能
 - [clipshot](https://github.com/ObserverOfTime/mpv-scripts/blob/master/clipshot.lua)：将截图复制到剪贴板
