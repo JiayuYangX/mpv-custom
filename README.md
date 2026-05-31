@@ -33,7 +33,7 @@
 - [mpv-file-browser](https://github.com/CogentRedTester/mpv-file-browser)：提供 OSC 界面文件浏览功能
 - [clipshot](https://github.com/ObserverOfTime/mpv-scripts/blob/master/clipshot.lua)：将截图复制到剪贴板
 - [osd-bar](https://github.com/422658476/MPV-EASY-Player/blob/master/portable-data/scripts/osd-bar.lua)：窗口模式在底部始终显示进度条（非 OSC）
-- [sub-fastwhisper](https://github.com/dyphire/mpv-sub-fastwhisper)：AI 识别/翻译字幕（须自行安装 [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) 并填写程序路径和大模型 API Key）
+- [sub-fastwhisper](https://github.com/dyphire/mpv-sub-fastwhisper)：AI 识别/翻译字幕（须自行安装 [Faster-Whisper](https://github.com/Purfview/whisper-standalone-win) 并填写程序路径和大模型 API Key）
 - [sub-assrt](https://github.com/dyphire/mpv-sub-assrt)：从射手网搜索和下载字幕（由于未使用 uosc，功能可能受限）
 - [uosc_danmaku](https://github.com/Tony15246/uosc_danmaku)：加载弹弹play弹幕（由于未使用 uosc，功能可能受限）
 - [mpvMatroska](https://github.com/hubblec4/mpvMatroska)：解析 MKV 文件结构并增强播放体验；本配置仅取部分文件实现读取 MKV 版本标题的功能
