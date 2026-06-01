@@ -10,9 +10,9 @@
 
 从 Release 中下载配置文件压缩包。安装 mpv 后，将压缩包中的 portable_config 解压到播放器根目录。
 
-## OSC
+## 控制界面（OSC）
 
-采用 [ModernZ](https://github.com/Samillion/ModernZ) 作为 OSC，汉化部分界面。播放音频文件时不自动隐藏，不保存播放进度。
+采用 [ModernZ](https://github.com/Samillion/ModernZ) 替换内置 OSC，略有修改。
 
 ## 设置及输入
 
