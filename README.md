@@ -22,7 +22,7 @@
 
 ## 脚本
 
-### 第三方脚本
+### 第三方脚本（来自多个开源项目，可能有所修改）
 
 - [mpv-menu-plugin](https://github.com/tsl0922/mpv-menu-plugin)：为播放器添加右键菜单
 - [thumbfast](https://github.com/po5/thumbfast)：进度条略缩图预览
@@ -38,7 +38,7 @@
 - [uosc_danmaku](https://github.com/Tony15246/uosc_danmaku)：加载弹弹play弹幕（由于未使用 uosc，功能可能受限）
 - [mpvMatroska](https://github.com/hubblec4/mpvMatroska)：解析 MKV 文件结构并增强播放体验；本配置仅取部分依赖文件用以读取 EditionString
 
-### 特色脚本
+### 特色脚本（自行编写，为本项目特别适配）
 
 - [sub-secondary-adjust](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/sub-secondary-adjust.lua)：动态调整主次字幕位置，实现类似于双行字幕的效果
 - [osd-msg](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/osd-msg.lua)：提供了一些可自定义格式的 OSD 消息，修复了默认消息或调用属性扩展信息更新滞后的问题
@@ -46,10 +46,10 @@
 
 ### 内置脚本修改
 
-- [stats.lua](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/stats.lua)：统计信息汉化；修改自 [mpv-stats-zh](https://github.com/FinnRaze/mpv-stats-zh) 和 [mpv_Playkit 的汉化版本](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua)
+- [stats.lua](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/stats.lua)：统计信息汉化；修改自 [mpv-stats-zh](https://github.com/FinnRaze/mpv-stats-zh) 和 [mpv_PlayKit 的汉化版本](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua)
 - [select.lua](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/select.lua)：选择菜单汉化；直接修改自 mpv 最新源代码
 
-脚本 lua 文件位于 portable_config/scripts，脚本设置位于 portable_config/script-opts。
+脚本位于 portable_config/scripts，脚本设置位于 portable_config/script-opts。
 
 ## 着色器
 
@@ -59,13 +59,11 @@
 
 滤镜文件位于 portable_config/vs。须配合 mpv_PlayKit 的 vsNV 补丁包使用（下载链接：<https://github.com/hooke007/mpv_PlayKit/releases>）。
 
-### 配置方法：
-
-#### 方案一
+### 配置方案一
 
 直接解压 vsNV 补丁包到播放器根目录，已内置 Python 运行环境和 VapourSynth 及其必要插件
 
-#### 方案二
+### 配置方案二
 
 1. 自行安装 [Python](https://www.python.org) 和 [VapourSynth](https://www.vapoursynth.com/)
 2. 安装 [k7sfunc](https://pypi.org/project/k7sfunc/) `pip install k7sfunc`
