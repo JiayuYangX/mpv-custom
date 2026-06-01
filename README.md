@@ -12,13 +12,13 @@
 
 ## 控制界面（OSC）
 
-采用 [ModernZ](https://github.com/Samillion/ModernZ) 替换内置 OSC，略有修改。
+采用 [ModernZ](https://github.com/Samillion/ModernZ) 替换内置 OSC；略作修改。
 
 ## 设置及输入
 
-播放器设置见 portable_config\mpv.conf。
+播放器设置见 portable_config/mpv.conf。
 
-右键菜单及快捷键见 portable_config\input.conf。
+右键菜单及快捷键见 portable_config/input.conf。
 
 ## 脚本
 
@@ -40,24 +40,24 @@
 
 ### 特色脚本
 
-- sub-secondary-adjust：动态调整主次字幕位置，实现类似于双行字幕的效果
-- osd-msg：提供了一些可自定义格式的 OSD 消息，修复了默认消息或调用属性扩展信息更新滞后的问题
-- edition-title：集成于 mpvMatroska 中，实现读取 MKV 视频版本标题的功能
+- [sub-secondary-adjust](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/sub-secondary-adjust.lua)：动态调整主次字幕位置，实现类似于双行字幕的效果
+- [osd-msg](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/osd-msg.lua)：提供了一些可自定义格式的 OSD 消息，修复了默认消息或调用属性扩展信息更新滞后的问题
+- [edition-title](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/mpvMatroska/edition-title.lua)：集成于 mpvMatroska 中，实现读取 MKV 视频版本标题的功能
 
 ### 内置脚本修改
 
-- stats.lua：统计信息汉化；修改自 [mpv-stats-zh](https://github.com/FinnRaze/mpv-stats-zh) 和 [mpv_Playkit 的汉化版本](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua)
-- select.lua：选择菜单汉化；直接修改自 mpv 最新源代码
+- [stats.lua](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/stats.lua)：统计信息汉化；修改自 [mpv-stats-zh](https://github.com/FinnRaze/mpv-stats-zh) 和 [mpv_Playkit 的汉化版本](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua)
+- [select.lua](https://github.com/JiayuYangX/mpv-custom/blob/main/scripts/select.lua)：选择菜单汉化；直接修改自 mpv 最新源代码
 
-脚本 lua 文件位于 portable_config\scripts\，脚本设置位于 portable_config\script-opts\。
+脚本 lua 文件位于 portable_config/scripts，脚本设置位于 portable_config/script-opts。
 
 ## 着色器
 
-着色器文件位于 portable_config\shaders\，均来自 [mpv_PlayKit](https://github.com/hooke007/mpv_PlayKit)。
+着色器文件位于 portable_config/shaders，均来自 [mpv_PlayKit](https://github.com/hooke007/mpv_PlayKit)。
 
 ## VapourSynth 滤镜（自行配置）
 
-滤镜文件位于 portable_config\vs\。须配合 mpv_PlayKit 的 vsNV 补丁包使用（下载链接：<https://github.com/hooke007/mpv_PlayKit/releases>）。
+滤镜文件位于 portable_config/vs。须配合 mpv_PlayKit 的 vsNV 补丁包使用（下载链接：<https://github.com/hooke007/mpv_PlayKit/releases>）。
 
 ### 配置方法：
 
@@ -67,7 +67,7 @@
 
 #### 方案二
 
-1. 自行安装 [Python](https://www.python.org) 和 [VapourSynth](https://github.com/vapoursynth/vapoursynth)
+1. 自行安装 [Python](https://www.python.org) 和 [VapourSynth](https://www.vapoursynth.com/)
 2. 安装 [k7sfunc](https://pypi.org/project/k7sfunc/) `pip install k7sfunc`
 3. 将 vsNV 补丁包里 vs-plugins 中的所有文件解压到 VapourSynth 安装目录下的 plugins 文件夹中
 
