@@ -16,9 +16,9 @@
 
 ## 设置及按键绑定
 
-播放器设置见 ~/mpv.conf。
+播放器设置见 [~/mpv.conf](https://github.com/JiayuYangX/mpv-custom/blob/main/mpv.conf)。
 
-右键菜单及快捷键见 ~/input.conf。
+右键菜单及快捷键见 [~/input.conf](https://github.com/JiayuYangX/mpv-custom/blob/main/input.conf)。
 
 ## 脚本
 
