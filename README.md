@@ -22,7 +22,7 @@
 
 ## 脚本
 
-采用的脚本来自多个开源项目。
+### 第三方脚本
 
 - [mpv-menu-plugin](https://github.com/tsl0922/mpv-menu-plugin)：为播放器添加右键菜单
 - [thumbfast](https://github.com/po5/thumbfast)：进度条略缩图预览
@@ -32,13 +32,22 @@
 - [dynamic-crop](https://github.com/Ashyni/mpv-scripts/)：动态裁剪黑边
 - [mpv-file-browser](https://github.com/CogentRedTester/mpv-file-browser)：提供 OSC 界面文件浏览功能
 - [clipshot](https://github.com/ObserverOfTime/mpv-scripts/blob/master/clipshot.lua)：将截图复制到剪贴板
-- [osd-bar](https://github.com/422658476/MPV-EASY-Player/blob/master/portable-data/scripts/osd-bar.lua)：窗口模式在底部始终显示进度条（非 OSC）
+- [osd-bar](https://github.com/422658476/MPV-EASY-Player/blob/master/portable-data/scripts/osd-bar.lua)：窗口模式和定位时在底部显示 OSD 进度条
 - [sub-fastwhisper](https://github.com/dyphire/mpv-sub-fastwhisper)：AI 识别/翻译字幕（须自行安装 [Faster-Whisper](https://github.com/Purfview/whisper-standalone-win) 并填写程序路径和大模型 API Key）
 - [sub-assrt](https://github.com/dyphire/mpv-sub-assrt)：从射手网搜索和下载字幕（由于未使用 uosc，功能可能受限）
 - [uosc_danmaku](https://github.com/Tony15246/uosc_danmaku)：加载弹弹play弹幕（由于未使用 uosc，功能可能受限）
-- [mpvMatroska](https://github.com/hubblec4/mpvMatroska)：解析 MKV 文件结构并增强播放体验；本配置仅取部分文件实现读取 MKV 版本标题的功能
-- [stats.lua](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua)：统计信息汉化；部分细节有所修改
-- [select.lua](https://github.com/mpv-player/mpv/blob/master/player/lua/select.lua)：原生菜单汉化；修改自 mpv 源代码内置脚本
+- [mpvMatroska](https://github.com/hubblec4/mpvMatroska)：解析 MKV 文件结构并增强播放体验；本配置仅取部分依赖文件用以读取 EditionString
+
+### 特色脚本
+
+- sub-secondary-adjust：动态调整主次字幕位置，实现类似于双行字幕的效果
+- osd-msg：提供了一些可自定义格式的 OSD 消息，修复了默认消息或调用属性扩展信息更新滞后的问题
+- edition-title：集成于 mpvMatroska 中，实现读取 MKV 视频版本标题的功能
+
+### 内置脚本修改
+
+- stats.lua：统计信息汉化；修改自 [mpv-stats-zh](https://github.com/FinnRaze/mpv-stats-zh) 和 [mpv_Playkit 的汉化版本](https://github.com/hooke007/mpv_PlayKit/blob/main/portable_config/scripts/stats.lua)
+- select.lua：选择菜单汉化；直接修改自 mpv 最新源代码
 
 脚本 lua 文件位于 portable_config\scripts\，脚本设置位于 portable_config\script-opts\。
 
@@ -46,15 +55,19 @@
 
 着色器文件位于 portable_config\shaders\，均来自 [mpv_PlayKit](https://github.com/hooke007/mpv_PlayKit)。
 
-## VapourSynth 滤镜（自行安装）
+## VapourSynth 滤镜（自行配置）
 
-须配合 [mpv_PlayKit](https://github.com/hooke007/mpv_PlayKit) 的 vsNV 补丁包使用（下载链接：<https://github.com/hooke007/mpv_PlayKit/releases>）。滤镜文件位于 portable_config\vs\。
+滤镜文件位于 portable_config\vs\。须配合 mpv_PlayKit 的 vsNV 补丁包使用（下载链接：<https://github.com/hooke007/mpv_PlayKit/releases>）。
 
-### 使用方法：
+### 配置方法：
 
-- 方案一：解压 vsNV 补丁包自播放器根目录，已内置 Python 运行环境和 VapourSynth 及其必要插件
-- 方案二：
-  1. 自行安装 [Python](https://www.python.org) 和 [VapourSynth](https://github.com/vapoursynth/vapoursynth)
-  2. 安装 [k7sfunc](https://pypi.org/project/k7sfunc/) `pip install k7sfunc`
-  3. 将 vsNV 补丁包里 vs-plugins 中的所有文件解压自 VapourSynth 安装目录下的 plugins 文件夹中
+#### 方案一
+
+直接解压 vsNV 补丁包到播放器根目录，已内置 Python 运行环境和 VapourSynth 及其必要插件
+
+#### 方案二
+
+1. 自行安装 [Python](https://www.python.org) 和 [VapourSynth](https://github.com/vapoursynth/vapoursynth)
+2. 安装 [k7sfunc](https://pypi.org/project/k7sfunc/) `pip install k7sfunc`
+3. 将 vsNV 补丁包里 vs-plugins 中的所有文件解压到 VapourSynth 安装目录下的 plugins 文件夹中
 
