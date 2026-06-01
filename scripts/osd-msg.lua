@@ -1,6 +1,6 @@
 -- osd-msg.lua
 -- 提供一些可自定义格式的 OSD 消息，并修复默认消息可能存在的属性获取滞后问题
--- show-edition, show-chapter, show-filename, show-time
+-- show-edition, show-chapter, show-filename, show-time, show-ab-loop
 
 local mp = require "mp"
 local utils = require "mp.utils"
