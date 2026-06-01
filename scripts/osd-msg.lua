@@ -5,6 +5,13 @@
 local mp = require "mp"
 local utils = require "mp.utils"
 
+local function format_time(t, fmt)
+    local h = math.floor(t / 3600)
+    local m = math.floor((t % 3600) / 60)
+    local s = t % 60
+    return string.format(fmt or "%02d:%02d:%02d", h, m, s)
+end
+
 local function show_edition(msg, def)
     local id = mp.get_property("edition")
     local title = def or "(不可用)"
@@ -54,10 +61,7 @@ local function show_time(msg)
     local function show()
         local t = mp.get_property_number("playback-time")
         if not t then return end
-        local hours = math.floor(t / 3600)
-        local mins = math.floor((t % 3600) / 60)
-        local secs = t % 60
-        mp.osd_message(string.format(msg or "%d:%02d:%02d", hours, mins, secs))
+        mp.osd_message(format_time(t, msg))
     end
     if mp.get_property_bool("seeking") then
         show()
@@ -78,7 +82,20 @@ local function show_time(msg)
     end
 end
 
+local function show_ab_loop()
+    local a = mp.get_property_number("ab-loop-a")
+    local b = mp.get_property_number("ab-loop-b")
+    if a and not b then
+        mp.osd_message("A-B 循环起点: " .. format_time(a))
+    elseif a and b then
+        mp.osd_message("A-B 循环: " .. format_time(a) .. " - " .. format_time(b))
+    else
+        mp.osd_message("清除 A-B 循环")
+    end
+end
+
 mp.register_script_message("show-edition", show_edition)
 mp.register_script_message("show-chapter", show_chapter)
 mp.register_script_message("show-filename", show_filename)
 mp.register_script_message("show-time", show_time)
+mp.register_script_message("show-ab-loop", show_ab_loop)
